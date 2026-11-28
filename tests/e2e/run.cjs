@@ -12,7 +12,7 @@ const ok = (name, pass, info = "") => {
 };
 const external = (t) => /ERR_TUNNEL_CONNECTION_FAILED|ERR_NAME_NOT_RESOLVED|ERR_CONNECTION|tiles\.maps\.eox|fonts\.g/.test(t);
 
-const PAGES = ["", "/signs", "/signs/1", "/signs/17", "/results", "/environment", "/calendar", "/share", "/about", "/science", "/team", "/stories", "/offline", "/research/login"];
+const PAGES = ["", "/signs", "/signs/1", "/signs/17", "/results", "/environment", "/calendar", "/share", "/about", "/science", "/team", "/stories", "/offline", "/dashboard", "/contact", "/privacy", "/research/login"];
 
 (async () => {
   const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
@@ -168,8 +168,30 @@ const PAGES = ["", "/signs", "/signs/1", "/signs/17", "/results", "/environment"
   const ids = await page.$$eval(".science__nav a", (a) => a.map((x) => x.getAttribute("href")));
   const missing = [];
   for (const h of ids) if (!(await page.locator(h).count())) missing.push(h);
-  ok("Science section links all land on a section", ids.length === 7 && missing.length === 0, missing.join(","));
+  ok("Research section links all land on a section", ids.length === 10 && missing.length === 0, `${ids.length} links; missing ${missing.join(",")}`);
   ok("Science page states no DOI and 17 pre-registered tests", (await page.locator(".sci-prereg tbody tr").count()) === 17 && /Will be added when the paper is published/.test(await page.content()));
+
+  // Footer: once per page, social links open in a new tab
+  {
+    await page.goto(`${BASE}/en/dashboard`, { waitUntil: "networkidle" });
+    const feet = await page.locator("footer").count();
+    const soc = await page.$$eval(".social__link", (a) => a.map((x) => [x.getAttribute("href"), x.getAttribute("target"), (x.getAttribute("rel") || "").includes("noopener"), x.getAttribute("aria-label")]));
+    const want = ["https://www.facebook.com/share/1GJUTu2u7n/", "https://www.linkedin.com/in/tewodros-birhanu-lera-1914a2416/", "https://www.instagram.com/teda_yoyo/"];
+    ok("Footer appears once, with the three exact profile links opening in a new tab", feet === 1 && want.every((h) => soc.some(([href, t, n, l]) => href === h && t === "_blank" && n && l)), `footers ${feet}`);
+    const foot = (await page.locator("footer").textContent()) || "";
+    ok("Footer has copyright, tagline and About/Research/Contact/Privacy/GitHub links", foot.includes("© 2026 Sign & Sky. All rights reserved.") && foot.includes("Indigenous Knowledge. Environmental Intelligence. Climate Resilience.") && ["About", "Research", "Contact", "Privacy Policy", "GitHub"].every((w) => foot.includes(w)));
+    // Dashboard shows archived numbers, not estimates
+    const dash = (await page.locator("main").textContent()) || "";
+    ok("Dashboard shows the archived verification result and rainfall normal", /7\.27/.test(dash) && /1,575/.test(dash) && (await page.locator(".trend svg").count()) >= 3);
+    await page.locator(".trend svg").first().focus();
+    await page.keyboard.press("ArrowLeft");
+    ok("Rainfall chart can be read with the keyboard", (await page.locator(".trend__tip").count()) === 1);
+    await page.goto(`${BASE}/en/signs/1`, { waitUntil: "networkidle" });
+    const s1 = (await page.locator("main").textContent()) || "";
+    ok("Sign profile shows the verified score, the superseded field score, history chart and limitations", /1\.3/.test(s1) && /superseded/i.test(s1) && (await page.locator(".nullchart rect").count()) > 30 && (await page.locator(".limits li").count()) >= 2);
+    await page.goto(`${BASE}/en/signs/3`, { waitUntil: "networkidle" });
+    ok("Two-way sign shows every pre-registered reading and no single score", (await page.locator(".verify table tbody tr").count()) === 6 && (await page.locator(".sign-score .ring").count()) === 0);
+  }
 
   // Share: online submission with a voice note
   await page.goto(`${BASE}/en/share`, { waitUntil: "networkidle" });
@@ -233,6 +255,9 @@ const PAGES = ["", "/signs", "/signs/1", "/signs/17", "/results", "/environment"
   await page.waitForTimeout(2500);
   const testUrl = decodeURIComponent(page.url().replace(BASE, ""));
   ok("Researcher weather test runs", /ok=test/.test(testUrl), testUrl);
+  // Cached pages are refreshed in the background after a change, so the first visit may still show the earlier copy.
+  await page.goto(`${BASE}/en/signs/1`, { waitUntil: "networkidle" });
+  await page.waitForTimeout(1500);
   await page.goto(`${BASE}/en/signs/1`, { waitUntil: "networkidle" });
   const ev = await page.locator(".evidence, .test-evidence").count();
   ok("A weather test run by a researcher appears with its evidence on the public sign page", ev > 0);

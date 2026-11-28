@@ -20,7 +20,7 @@ import {
 const MAX_TOTAL = 4 * 1024 * 1024;
 const FIELDS = ["indicator", "description", "observation_date", "original_language", "interpretation", "expected_event", "expected_timing", "agricultural_activity", "crop_type", "region", "location_text", "village", "farmer_name", "notes"];
 
-export default function ShareForm({ lang, d }: { lang: string; d: Dict["share"] }) {
+export default function ShareForm({ lang, d, examples = [] }: { lang: string; d: Dict["share"]; examples?: string[] }) {
   // Without JavaScript the form posts to the server action; with it, the page handles drafts, voice and offline sending.
   const [actionState, action, actionPending] = useActionState<ShareState, FormData>(shareSign, {});
   const [jsState, setJsState] = useState<ShareState | null>(null);
@@ -220,16 +220,47 @@ export default function ShareForm({ lang, d }: { lang: string; d: Dict["share"] 
           {state.error}
         </p>
       )}
+      <aside className="share-guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">{d.guide.tipsTitle}</h2>
+        <ol>
+          {d.guide.tips.map((tip) => (
+            <li key={tip}>{tip}</li>
+          ))}
+        </ol>
+        <p className="small muted">{d.guide.tipsNote}</p>
+      </aside>
       <fieldset>
         <legend>{d.indicator}</legend>
         <div className="form-grid">
           <div className="full">
             <label htmlFor="indicator">{d.indicator} *</label>
-            <input id="indicator" name="indicator" type="text" required maxLength={200} defaultValue={v.indicator} />
+            <input id="indicator" name="indicator" type="text" required maxLength={200} defaultValue={v.indicator} placeholder={d.guide.indicatorPlaceholder} />
+            {examples.length > 0 && (
+              <div className="share-examples" role="group" aria-label={d.guide.examplesLabel}>
+                <span className="small muted">{d.guide.examplesLabel}:</span>
+                {examples.slice(0, 4).map((ex) => (
+                  <button
+                    key={ex}
+                    type="button"
+                    className="chip"
+                    onClick={() => {
+                      const el = form.current?.elements.namedItem("indicator") as HTMLInputElement | null;
+                      if (el) {
+                        el.value = ex;
+                        el.focus();
+                        scheduleSave();
+                      }
+                    }}
+                  >
+                    {ex}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <div className="full">
             <label htmlFor="description">{d.description} *</label>
-            <textarea id="description" name="description" required maxLength={4000} defaultValue={v.description} />
+            <textarea id="description" name="description" required maxLength={4000} defaultValue={v.description} placeholder={d.guide.descPlaceholder} />
           </div>
           <div>
             <label htmlFor="observation_date">{d.date} *</label>

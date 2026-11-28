@@ -30,6 +30,10 @@ Public pages: Ask (home), Signs (explorer with groups, search and per-sign evide
 
 Paths without a language (`/`, `/signs`, `/research` …) redirect to the visitor's language (cookie, then browser setting).
 
+## Research data shown on the site
+
+The dashboard, sign profiles, Results and Research pages read `src/data/research.json`, built from the archived, pre-registered verification run in `research/results-2026-11-13` by `python3 scripts/build_research_data.py`. The script only copies and sums the archived files (annual and seasonal rainfall totals, 1991–2020 normals, per-test results, the zero-skill history and the 24-configuration score ranges); the site never recomputes or adjusts them. Re-run the script whenever a new verification run is archived.
+
 ## Install as an app and offline use
 
 Sign & Sky is an installable web app (PWA). On Android, Chrome shows **Install app** in the top bar; on iPhone, Safari → Share → **Add to Home Screen**. A service worker (`public/sw.js`) saves pages a visitor has opened, photos, fonts, recorded Amharic answers and the sign library (`/api/library`). Without a connection, Ask still recognises signs on the phone (`src/lib/offline-analyze.ts`), saved pages open, shared signs wait in the outbox, and unopened pages show `/[lang]/offline`. Research pages and sign-in are never cached.

@@ -15,6 +15,7 @@ import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NavProgress } from "@/components/NavProgress";
 import { Pwa } from "@/components/Pwa";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export function generateStaticParams() {
   return [{ lang: "en" }, { lang: "am" }];
@@ -62,16 +63,18 @@ export default async function LangLayout({ children, params }: { children: React
   const items = [
     { href: `/${lang}`, label: d.nav.ask },
     { href: `/${lang}/signs`, label: d.nav.signs },
+    { href: `/${lang}/dashboard`, label: d.nav.dashboard },
     { href: `/${lang}/environment`, label: d.nav.environment },
-    { href: `/${lang}/calendar`, label: d.nav.calendar },
-    { href: `/${lang}/results`, label: d.nav.results },
+    { href: `/${lang}/science`, label: d.nav.science },
     { href: `/${lang}/share`, label: d.nav.share },
   ];
   const more = [
+    { href: `/${lang}/results`, label: d.nav.results },
+    { href: `/${lang}/calendar`, label: d.nav.calendar },
     { href: `/${lang}/about`, label: d.nav.about },
-    { href: `/${lang}/science`, label: d.nav.science },
     { href: `/${lang}/team`, label: d.nav.team },
     { href: `/${lang}/stories`, label: d.nav.stories },
+    { href: `/${lang}/contact`, label: d.nav.contact },
     { href: `/${lang}/research/login`, label: d.nav.research }, // signed-in researchers are sent on to their dashboard
   ];
   return (
@@ -105,12 +108,7 @@ export default async function LangLayout({ children, params }: { children: React
         </div>
       </header>
       <div id="main">{children}</div>
-      <footer className="site-foot">
-        <div className="wrap">
-          <p>{d.footer.line}</p>
-          <p>{d.footer.note}</p>
-        </div>
-      </footer>
+      <SiteFooter lang={lang} t={d.footer} />
       </body>
     </html>
   );

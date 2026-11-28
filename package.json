@@ -2,7 +2,7 @@
   "name": "sign-and-sky-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Sign & Sky \u2014 farmers' weather signs tested against recorded weather, in English and Amharic.",
+  "description": "Sign & Sky — farmers' weather signs tested against recorded weather, in English and Amharic.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "next": "^16.4.4",
+    "next": "^16.4.6",
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

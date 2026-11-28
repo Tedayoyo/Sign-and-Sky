@@ -85,7 +85,7 @@ export default async function SubmissionPage({ params, searchParams }: { params:
                 p.mime_type.startsWith("audio/") ? (
                   <audio key={p.id} controls preload="none" src={`/api/media/${p.id}`} style={{ width: "100%", marginBottom: 8 }} />
                 ) : (
-                  <img key={p.id} src={`/api/media/${p.id}`} alt="" style={{ borderRadius: 8, marginBottom: 8 }} />
+                  <img loading="lazy" key={p.id} src={`/api/media/${p.id}`} alt="" style={{ borderRadius: 8, marginBottom: 8 }} />
                 ),
               )}
             </>

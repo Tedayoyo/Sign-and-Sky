@@ -23,7 +23,7 @@ export default async function Share({ params }: { params: Promise<{ lang: string
         illustrativeLabel={all.media.illustrative}
       />
       <div className="wrap narrow">
-        <ShareForm lang={lang} d={d} />
+        <ShareForm lang={lang} d={d} examples={dict(lang).ask.examples} />
       </div>
     </main>
   );
