@@ -72,6 +72,7 @@ async function main() {
     `DATABASE_URL=${process.env.DATABASE_URL}`,
     "DATABASE_SSL=false",
     "DB_POOL_MAX=1",
+    "DB_IDLE_MS=200",
     `SESSION_SECRET=e2e-only-${"x".repeat(40)}`,
     `OPEN_METEO_ARCHIVE_URL_TEST_ONLY=http://127.0.0.1:${port}/archive`,
     `ADDIS_API_BASE_TEST_ONLY=http://127.0.0.1:${port}`,

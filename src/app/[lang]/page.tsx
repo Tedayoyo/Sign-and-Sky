@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { dict, fmt, SPEECH, type Locale } from "@/lib/i18n";
-import { librarySigns } from "@/lib/assistant";
-import { evaluationFor, BUILTIN } from "@/lib/records";
+import { dict, SPEECH, type Locale } from "@/lib/i18n";
+import { BUILTIN } from "@/lib/records";
+import { RESEARCH, FIELD_TEST } from "@/lib/research";
+import { RainField } from "@/components/RainField";
+import { CountUp } from "@/components/CountUp";
 import AskClient from "@/components/AskClient";
 import { ForecastStrip } from "@/components/ForecastStrip";
 import { Photo } from "@/components/Photo";
@@ -19,25 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return { title: { absolute: `Sign & Sky — ${d.nav.ask}` }, description: d.meta.description };
 }
 
-// Particles drifting up through the hero light (positions fixed so server and browser agree).
-const PARTICLES = [
-  [6, 72, 0], [14, 40, 3], [22, 85, 6], [31, 58, 1.5], [39, 30, 8], [47, 76, 4], [55, 48, 10], [63, 88, 2],
-  [70, 36, 7], [78, 66, 5], [86, 24, 9], [93, 80, 3.5], [10, 18, 11], [58, 14, 12], [82, 52, 6.5], [35, 92, 9.5],
-] as const;
-
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const d = dict(lang);
   const L = d.landing;
-  let stats = "";
-  try {
-    const signs = await librarySigns();
-    const scored = signs.map((s) => evaluationFor(s, "wol")).filter((e) => e);
-    stats = fmt(d.home.stats, { tested: scored.length, strong: scored.filter((e) => e!.score >= 8).length });
-  } catch {
-    stats = "";
-  }
-
+  const H = d.home2;
+  const days = RESEARCH.datasets.chirps__offa_point.rows;
+  const allTests = RESEARCH.standard[1];
   // Sections in the order the team chose for its photographs.
   const explore: { key: MediaKey; href: string; text: string[] }[] = [
     { key: "signs", href: `/${lang}/signs`, text: L.explore.signs },
@@ -50,51 +40,80 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   return (
     <main>
-      <section className="hero hero--photo">
+      <section className="hero hero--photo hero--live">
         <div className="hero__media">
           <Photo name="hero" alt={d.media.hero} priority sizes="100vw" />
         </div>
         <div className="hero__shade" aria-hidden="true" />
-        <div className="hero__clouds" aria-hidden="true">
-          <span className="cloud cloud--1" />
-          <span className="cloud cloud--2" />
-          <span className="cloud cloud--3" />
-        </div>
-        <div className="hero__particles" aria-hidden="true">
-          {PARTICLES.map(([x, y, delay], i) => (
-            <span key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${delay}s` }} />
-          ))}
-        </div>
-        <div className="wrap narrow hero__content">
-          <p className="hero__tagline rise" style={{ animationDelay: "0.05s" }}>
-            {L.tagline}
+        <RainField normals={RESEARCH.rainfall.chirps.monthly_normal_1991_2020} months={d.calendar.months} label={H.rainLabel} source={H.rainSource} />
+        <div className="wrap hero__content">
+          <p className="hero__live rise">
+            <span className="hero__dot" aria-hidden="true" />
+            {H.live.replace("{days}", days.toLocaleString("en"))}
           </p>
-          <h1 className="rise" style={{ animationDelay: "0.15s" }}>
+          <h1 className="rise" style={{ animationDelay: "0.08s" }}>
             {d.home.title}
           </h1>
-          <p className="hero__lead rise" style={{ animationDelay: "0.3s" }}>
-            {L.taglineText}
+          <p className="hero__lead rise" style={{ animationDelay: "0.16s" }}>
+            {H.lead}
           </p>
-          <div className="hero__ctas rise" style={{ animationDelay: "0.45s" }}>
-            <Link className="btn cta cta--gold" href={`/${lang}/signs`}>
-              {L.cta.knowledge}
+          <form className="hero__ask rise" style={{ animationDelay: "0.24s" }} action={`/${lang}#ask`} method="get" role="search">
+            <label htmlFor="hero-q" className="sr-only">
+              {H.askLabel}
+            </label>
+            <input id="hero-q" name="q" type="search" placeholder={H.askPlaceholder} maxLength={300} autoComplete="off" />
+            <button type="submit" className="btn cta cta--gold">
+              {H.askButton} <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p className="hero__links rise" style={{ animationDelay: "0.32s" }}>
+            <Link href={`/${lang}/dashboard`}>
+              {H.toEvidence} <span aria-hidden="true">→</span>
             </Link>
-            <Link className="btn cta cta--glass" href={`/${lang}/environment`}>
-              {L.cta.data}
+            <Link href={`/${lang}/signs`}>
+              {H.toSigns} <span aria-hidden="true">→</span>
             </Link>
-            <Link className="btn cta cta--glass" href={`/${lang}/science`}>
-              {L.cta.research}
+            <Link href={`/${lang}/environment`}>
+              {H.toData} <span aria-hidden="true">→</span>
             </Link>
-          </div>
-          {stats && (
-            <p className="stats rise" style={{ animationDelay: "0.6s" }}>
-              {stats}
-            </p>
-          )}
+          </p>
         </div>
       </section>
 
-      <div className="wrap narrow">
+      <section className="glance" aria-labelledby="glance-title">
+        <div className="wrap">
+          <h2 id="glance-title" className="sr-only">
+            {H.glanceTitle}
+          </h2>
+          <ul className="glance__list">
+            <li>
+              <strong><CountUp to={17} /></strong>
+              <span>{H.glance.signs}</span>
+            </li>
+            <li>
+              <strong><CountUp to={283} /></strong>
+              <span>{H.glance.households}</span>
+            </li>
+            <li>
+              <strong><CountUp to={days} /></strong>
+              <span>{H.glance.days}</span>
+            </li>
+            <li>
+              <strong><CountUp to={allTests.n} /></strong>
+              <span>{H.glance.tests}</span>
+            </li>
+            <li>
+              <strong><CountUp to={Math.round((FIELD_TEST.identified / FIELD_TEST.farmers) * 100)} />%</strong>
+              <span>{H.glance.recognised}</span>
+            </li>
+          </ul>
+          <p className="glance__src">
+            {H.glanceSource} <Link href={`/${lang}/dashboard`}>{H.toEvidence} →</Link>
+          </p>
+        </div>
+      </section>
+
+      <div className="wrap narrow ask-anchor" id="ask">
         <AskClient
           lang={lang as Locale}
           speechLang={SPEECH[lang as Locale]}
@@ -149,6 +168,25 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               </Reveal>
             ))}
           </ul>
+        </div>
+      </section>
+      <section className="uses" aria-labelledby="uses-title">
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">{H.usesEyebrow}</p>
+            <h2 id="uses-title">{H.usesTitle}</h2>
+          </Reveal>
+          <ul className="uses__grid">
+            {H.uses.map(([title, text], i) => (
+              <Reveal as="li" key={title} delay={(i % 4) * 80}>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </Reveal>
+            ))}
+          </ul>
+          <p className="uses__data">
+            <span>{H.dataBy}</span> CHIRPS · ERA5-Land · ERA5 · Open-Meteo · Sentinel-2 (EOX) · Addis AI
+          </p>
         </div>
       </section>
     </main>

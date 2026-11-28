@@ -59,7 +59,7 @@ function makePool(): Pool {
   return new Pool({
     ...connectionConfig(raw),
     max: Number(process.env.DB_POOL_MAX || 5),
-    idleTimeoutMillis: 20_000,
+    idleTimeoutMillis: Number(process.env.DB_IDLE_MS || 20_000), // the e2e stack shortens this: its test database serves one connection at a time
     connectionTimeoutMillis: 6_000,
   });
 }

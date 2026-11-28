@@ -1609,8 +1609,8 @@
       ],
       [
         "Indicative",
-        "Superseded",
-        "The 2025 preliminary field scores had no data trail and were unrelated to the reproducible scores (r = 0.08). They are no longer used as evidence."
+        "Replaced",
+        "The 2025 preliminary field scores had no data trail and were unrelated to the reproducible scores (r = 0.08). They have been replaced by the reproducible test."
       ],
       [
         "Verified for a season",
@@ -1674,7 +1674,7 @@
     "ringCaption": "Verified score, 2025–26 season",
     "awaitShort": "Not scored yet: the farmers' reading on the day is needed",
     "preliminary": "Preliminary field score",
-    "superseded": "superseded",
+    "superseded": "replaced by the reproducible test",
     "testedWindow": "Tested window",
     "steps": [
       "Documented with farmers",
@@ -1692,7 +1692,7 @@
       "direction": "The direction farmers read on the day was not recorded, so no single score applies yet.",
       "short": "The test window is shorter than 7 days; daily satellite rainfall is less reliable than longer totals in hilly terrain.",
       "products": "CHIRPS and ERA5-Land disagree on whether the predicted event happened; a farm rain gauge would settle it.",
-      "preliminary": "The 2025 preliminary field score had no data trail and is no longer used as evidence."
+      "preliminary": "The 2025 preliminary field score had no data trail and has been replaced by the reproducible test."
     },
     "panel": {
       "title": "Pre-registered test against rainfall",
@@ -1726,7 +1726,7 @@
     }
   },
   "vresults": {
-    "intro": "17 signs recorded with farmers in Offa Woreda, Wolaita. Each testable prediction was fixed in advance and scored against 30 earlier years of CHIRPS rainfall. The 2025 preliminary field scores are shown only for comparison: they had no data trail and are superseded.",
+    "intro": "17 signs recorded with farmers in Offa Woreda, Wolaita. Each testable prediction was fixed in advance and scored against 30 earlier years of CHIRPS rainfall. The 2025 preliminary field scores had no data trail and have been replaced by the reproducible test; they are shown only for comparison.",
     "cards": {
       "verified": [
         "Signs verified for one season",
@@ -1741,10 +1741,10 @@
     "averageNote": "A sign with no skill would average {z}. {b} of {n} signs scored above their own zero-skill benchmark.",
     "bandNote": "One season per sign: trust bands describe one event, not long-run reliability.",
     "perSign": "Verified score of each sign",
-    "perSignHelp": "The dot is the verified score; the black tick is what a sign with no skill would score for the same prediction; the hollow circle is the superseded 2025 field score.",
+    "perSignHelp": "The dot is the verified score; the black tick is what a sign with no skill would score for the same prediction; the hollow circle is the 2025 field score that the reproducible test replaced.",
     "verified": "Verified score",
     "zero": "Zero-skill score",
-    "prelim": "Preliminary 2025 (superseded)",
+    "prelim": "Preliminary 2025 (replaced)",
     "awaiting": "Awaiting reading",
     "yes": "Yes",
     "no": "No",
@@ -1886,5 +1886,47 @@
         "You can ask us to remove something you shared by contacting the team through the channels on the Contact page and giving the reference code you received. We will remove it from the database."
       ]
     ]
+  },
+  "home2": {
+    "live": "Testing 17 farmers' signs against {days} days of satellite rainfall",
+    "lead": "Farmers in Wolaita read the coming rains from ants, birds, winds and stars. Sign & Sky tests each sign against four decades of satellite rainfall and gives the answer back in Amharic and English.",
+    "askLabel": "Describe a sign you saw",
+    "askPlaceholder": "What did you see? For example: frogs croaking tonight",
+    "askButton": "Ask",
+    "toEvidence": "See the evidence",
+    "toSigns": "Explore the 17 signs",
+    "toData": "Rainfall and satellite data",
+    "rainLabel": "{mm} mm average rainfall at Offa",
+    "rainSource": "Rain intensity follows the 1991–2020 monthly normal (CHIRPS)",
+    "glanceTitle": "Sign & Sky at a glance",
+    "glance": {
+      "signs": "indigenous signs documented",
+      "households": "households surveyed",
+      "days": "days of daily rainfall, 1981–2026",
+      "tests": "predictions tested, fixed in advance",
+      "recognised": "of farmers' signs recognised in the field test"
+    },
+    "glanceSource": "Field record 2025 and the archived verification run of 13 November 2026.",
+    "usesEyebrow": "Built for action",
+    "usesTitle": "Who Sign & Sky is for",
+    "uses": [
+      [
+        "Farmers and cooperatives",
+        "Ask about a sign by voice or text, hear what it usually means and how it has performed, and record new sightings."
+      ],
+      [
+        "Extension offices",
+        "Combine well-performing signs with official advisories, and stop promoting signs that show no skill."
+      ],
+      [
+        "Meteorological services",
+        "Apply the same open method to local indicators in other zones and test combined forecasts."
+      ],
+      [
+        "Researchers and NGOs",
+        "Reuse the open code, pre-registration template and data wherever satellite rainfall exists."
+      ]
+    ],
+    "dataBy": "Data and services:"
   }
 }

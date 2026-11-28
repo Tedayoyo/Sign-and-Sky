@@ -309,11 +309,8 @@ export default function AskClient({ lang, t, initialText, speechLang, categories
   // Offline answers: load the on-phone assistant while online so it is ready (and cached) before it is needed.
   const [offline, setOffline] = useState(false);
   useEffect(() => {
-    const go = () =>
-      import("@/lib/offline-analyze")
-        .then(() => fetch("/api/library"))
-        .then((r) => r.arrayBuffer())
-        .catch(() => {});
+    // Only the code is loaded here; the service worker saves the library itself when it installs.
+    const go = () => import("@/lib/offline-analyze").catch(() => {});
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
     if (w.requestIdleCallback) w.requestIdleCallback(go);
     else setTimeout(go, 2500);
