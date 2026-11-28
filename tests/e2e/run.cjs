@@ -96,6 +96,14 @@ const PAGES = ["", "/signs", "/signs/1", "/signs/17", "/results", "/environment"
   const askEn = await page.evaluate(() => document.querySelector(".ask-card")?.textContent || "");
   ok("Ask in English finds 'ants carrying eggs'", /ant/i.test(askEn) && /\/en\/signs\/1/.test(await page.content()));
 
+  // Hero ask box: a question typed at the top is answered by the assistant below
+  await page.goto(`${BASE}/en`, { waitUntil: "load" });
+  await page.fill("#hero-q", "frogs croaking tonight");
+  await page.press("#hero-q", "Enter");
+  await page.waitForSelector(".advice", { timeout: 20000 }).catch(() => {});
+  ok("Hero ask box answers the question", /frog/i.test((await page.locator(".ask-card").textContent()) || "") && /q=frogs/.test(page.url()));
+  ok("Hero rain animation and month chart are drawn", (await page.locator("canvas.rainfield").count()) === 1 && (await page.locator(".rainclock__bars i").count()) === 12);
+
   // Ask (Amharic) and Amharic voice through Addis AI
   await page.goto(`${BASE}/am`, { waitUntil: "networkidle" });
   net.length = 0;
@@ -186,9 +194,10 @@ const PAGES = ["", "/signs", "/signs/1", "/signs/17", "/results", "/environment"
     await page.locator(".trend svg").first().focus();
     await page.keyboard.press("ArrowLeft");
     ok("Rainfall chart can be read with the keyboard", (await page.locator(".trend__tip").count()) === 1);
-    await page.goto(`${BASE}/en/signs/1`, { waitUntil: "networkidle" });
+    // Sign 2 (sign 1 is re-tested later in this run, and cached pages survive between runs)
+    await page.goto(`${BASE}/en/signs/2`, { waitUntil: "networkidle" });
     const s1 = (await page.locator("main").textContent()) || "";
-    ok("Sign profile shows the verified score, the superseded field score, history chart and limitations", /1\.3/.test(s1) && /superseded/i.test(s1) && (await page.locator(".nullchart rect").count()) > 30 && (await page.locator(".limits li").count()) >= 2);
+    ok("Sign profile shows the verified score, the replaced field score, history chart and limitations", /1\.2/.test(s1) && /replaced by the reproducible test/i.test(s1) && (await page.locator(".nullchart rect").count()) > 30 && (await page.locator(".limits li").count()) >= 2);
     await page.goto(`${BASE}/en/signs/3`, { waitUntil: "networkidle" });
     ok("Two-way sign shows every pre-registered reading and no single score", (await page.locator(".verify table tbody tr").count()) === 6 && (await page.locator(".sign-score .ring").count()) === 0);
   }
@@ -274,7 +283,10 @@ const PAGES = ["", "/signs", "/signs/1", "/signs/17", "/results", "/environment"
   {
     const octx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "allow" });
     const op = await octx.newPage();
-    await op.goto(`${BASE}/en`, { waitUntil: "networkidle" });
+    // After researcher changes, cached pages regenerate; the single-connection test database can make that slow,
+    // so this block waits for page load rather than network idle.
+    await op.goto(`${BASE}/en`, { waitUntil: "load" });
+    await op.waitForSelector(".forecast__src", { timeout: 20000 }).catch(() => {});
     const fx = await op.locator(".forecast__day").count();
     ok("Home shows the 7-day forecast with its source", fx === 7 && /Open-Meteo/.test((await op.locator(".forecast").textContent()) || ""), `days ${fx}`);
     const swReady = await op.evaluate(async () => {
@@ -286,9 +298,9 @@ const PAGES = ["", "/signs", "/signs/1", "/signs/17", "/results", "/environment"
     const man = await (await op.request.get(`${BASE}/manifest.webmanifest`)).json();
     ok("App manifest has name, start page and PNG + maskable icons", man.short_name === "Sign & Sky" && man.start_url.startsWith("/en") && man.icons.some((i) => i.purpose === "maskable") && man.icons.some((i) => i.sizes === "512x512"));
     // Visit pages so they are saved, then go offline
-    await op.reload({ waitUntil: "networkidle" });
-    await op.goto(`${BASE}/en/signs`, { waitUntil: "networkidle" });
-    await op.goto(`${BASE}/en`, { waitUntil: "networkidle" });
+    await op.reload({ waitUntil: "load" });
+    await op.goto(`${BASE}/en/signs`, { waitUntil: "load" });
+    await op.goto(`${BASE}/en`, { waitUntil: "load" });
     await op.waitForTimeout(3000);
     await octx.setOffline(true);
     await op.goto(`${BASE}/en/signs`, { waitUntil: "domcontentloaded" }).catch(() => {});
