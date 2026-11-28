@@ -714,7 +714,7 @@
         "bio": "Leads the vision, research coordination, AI development and technical architecture of Sign & Sky, and brings its parts together into one platform."
       },
       {
-        "name": "Tesfaye Latebo",
+        "name": "Tesfaye Letebo Helsabo",
         "role": "Agricultural Technology & Climate Data Lead",
         "meta": "Assistant Professor, Wachamo University",
         "expertise": [
@@ -1096,7 +1096,7 @@
     "pub": {
       "status": "Manuscript prepared for journal submission · not yet peer reviewed",
       "title": "Integrating indigenous weather forecasting knowledge and climate data for agricultural decision support: an AI-enabled digital framework for Sign & Sky in Wolaita, Ethiopia",
-      "authors": "Tewodros Birhanu Lera, Tesfaye Latebo, Ermias Gosaye",
+      "authors": "Tewodros Birhanu Lera, Tesfaye Letebo Helsabo, Ermias Gosaye",
       "abstractLabel": "Abstract",
       "abstract": "Smallholder farmers in Ethiopia anticipate rainfall from ants, birds, winds, clouds and stars, yet these indigenous indicators are rarely tested and results seldom return to farmers. Sign & Sky is an AI-enabled framework in which researchers collect only the primary data and an AI system does the rest: it understands a farmer's spoken or written sign in Amharic or English, matches it to recorded indigenous knowledge, retrieves satellite and reanalysis rainfall, tests and validates the prediction against climatology, and replies by voice or text. Seventeen indicators were documented in 2025 in Offa Woreda, Wolaita, through a survey of 283 households supported by key informant interviews, focus group discussions and field observation. Translation rules were fixed before any rainfall was examined, and 15 predictions from 14 indicators were verified against satellite–gauge rainfall for 1981–2026 with the Heidke skill score and an exact Poisson-binomial test. Seven predictions came true, against 7.3 expected by chance (Heidke skill score −0.04; p = 0.67), a result that held across three datasets, four spatial scales and two reference periods. Earlier field scores without a data trail were unrelated to the reproducible scores (r = 0.08). In a field test with 63 farmers, the system identified the intended sign for 52 (83%), and 90% understood its spoken answer. One season provides no evidence of skill beyond climatology; about six seasons are needed to detect moderate skill, and the platform collects these records as farmers use it.",
       "keywordsLabel": "Keywords",
@@ -1340,7 +1340,7 @@
         ],
         [
           "Hackathon on AI for Agri-Food Systems",
-          "Sign & Sky was developed for the hackathon organised under the Global Initiative on AI for Agri-Food Systems (GI-AI4AFS)."
+          "Sign & Sky was developed for the hackathon organised under the Global Initiative on AI for Agri-Food Systems (GI-AI4AFS), where the team received a prize and a certificate."
         ],
         [
           "Data and service providers",
@@ -1504,7 +1504,7 @@
             "Conceptualisation, methodology, software, project administration, writing (original draft)."
           ],
           [
-            "Tesfaye Latebo",
+            "Tesfaye Letebo Helsabo",
             "Field investigation, data curation, validation, writing (review and editing)."
           ],
           [
@@ -1788,7 +1788,7 @@
       [
         "Oct 2026",
         "Hackathon on AI for Agri-Food Systems",
-        "Sign & Sky presented by Team Two Skies in Challenge 05, Farmer-Centric Digital Services, under the Global Initiative on AI for Agri-Food Systems."
+        "Sign & Sky, by Team Two Skies in Challenge 05 (Farmer-Centric Digital Services), was awarded a prize and a certificate at the hackathon organised under the Global Initiative on AI for Agri-Food Systems."
       ],
       [
         "4 Nov 2026",
