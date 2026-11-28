@@ -17,7 +17,7 @@ export type ExplorerItem = {
   group: GroupKey;
   level: Level;
   score: number | null;
-  status: "preliminary" | "retested" | "untested";
+  status: "preliminary" | "retested" | "untested" | "verified" | "direction";
   hay: string;
 };
 
@@ -28,7 +28,7 @@ type T = {
   groups: Record<GroupKey, string>;
   trustAll: string;
   trust: Record<Level, string>;
-  status: Record<"preliminary" | "retested" | "untested", string>;
+  status: Record<"preliminary" | "retested" | "untested" | "verified" | "direction", string>;
   count: string;
   none: string;
   clear: string;

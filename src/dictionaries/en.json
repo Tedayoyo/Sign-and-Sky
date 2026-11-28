@@ -9,7 +9,7 @@
     "results": "Results",
     "share": "Share a sign",
     "about": "About",
-    "research": "Research",
+    "research": "Researcher sign-in",
     "menu": "Menu",
     "skip": "Skip to content",
     "environment": "Environment",
@@ -17,7 +17,9 @@
     "stories": "Farmer stories",
     "team": "Team",
     "more": "More",
-    "science": "Science"
+    "science": "Research",
+    "dashboard": "Dashboard",
+    "contact": "Contact"
   },
   "langName": {
     "en": "English",
@@ -318,6 +320,19 @@
       "sendNow": "Send now",
       "sent": "Sent · reference {code}",
       "tooLarge": "The photo and the recording together are too large to send. Record a shorter message or choose a smaller photo."
+    },
+    "guide": {
+      "tipsTitle": "What makes a report useful",
+      "tips": [
+        "What you saw (the sign)",
+        "When and roughly where you saw it",
+        "What you expect will happen: rain, heavy rain, a good or poor season, drought",
+        "How soon: hours, days, weeks or the next season"
+      ],
+      "tipsNote": "Recording what you expect and how soon lets the sign be tested fairly against rainfall later.",
+      "examplesLabel": "Tap an example to start",
+      "descPlaceholder": "Example: This morning the ants were carrying their eggs up to the higher ground near our house. My father says heavy rain comes within a week.",
+      "indicatorPlaceholder": "Example: Ants carrying eggs uphill"
     }
   },
   "about": {
@@ -424,7 +439,26 @@
   },
   "footer": {
     "line": "Sign & Sky — indigenous weather knowledge, tested and returned to farmers.",
-    "note": "Advice here supports, and does not replace, official forecasts and local extension officers."
+    "note": "Advice here supports, and does not replace, official forecasts and local extension officers.",
+    "tagline": "Indigenous Knowledge. Environmental Intelligence. Climate Resilience.",
+    "about": "Farmers' weather signs from Wolaita, Ethiopia, tested against four decades of satellite rainfall and returned to the community in Amharic and English.",
+    "explore": "Explore",
+    "project": "Project",
+    "follow": "Follow Sign & Sky",
+    "newTab": "opens in a new tab",
+    "copyright": "© 2026 Sign & Sky. All rights reserved.",
+    "links": {
+      "ask": "Ask about a sign",
+      "signs": "Indigenous signs",
+      "dashboard": "Research dashboard",
+      "environment": "Environment",
+      "aboutLink": "About",
+      "research": "Research",
+      "team": "Team",
+      "contact": "Contact",
+      "privacy": "Privacy Policy",
+      "github": "GitHub"
+    }
   },
   "common": {
     "back": "Back",
@@ -953,7 +987,9 @@
     "status": {
       "preliminary": "Preliminary field score",
       "retested": "Re-tested with data",
-      "untested": "Not yet tested"
+      "untested": "Not yet tested",
+      "verified": "Verified 2025–26",
+      "direction": "Awaiting farmers' reading"
     }
   },
   "evidence": {
@@ -1058,13 +1094,13 @@
       "collaborations": "Acknowledgements"
     },
     "pub": {
-      "status": "Manuscript in preparation · not yet peer reviewed",
-      "title": "Integrating Indigenous Weather Forecasting Knowledge and Climate Data for Agricultural Decision Support: An AI-Enabled Digital Framework for Sign & Sky in Wolaita, Ethiopia",
+      "status": "Manuscript prepared for journal submission · not yet peer reviewed",
+      "title": "Integrating indigenous weather forecasting knowledge and climate data for agricultural decision support: an AI-enabled digital framework for Sign & Sky in Wolaita, Ethiopia",
       "authors": "Tewodros Birhanu Lera, Tesfaye Latebo, Ermias Gosaye",
       "abstractLabel": "Abstract",
-      "abstract": "Smallholder farmers in Ethiopia read the coming rains from ants, birds, winds, clouds and stars, yet these indicators are rarely tested, and results seldom return to the community. Sign & Sky is an AI-enabled framework that integrates indigenous weather knowledge with satellite and reanalysis rainfall and returns the verdict to farmers in their language, by voice or text. Researchers collect only the primary data; the AI system listens to a farmer's sign, matches it to recorded indigenous knowledge, extracts rainfall for the relevant place and window through data APIs, tests the prediction against climatology and replies in Amharic or English. Seventeen indicators were documented in 2025 in a survey of 283 households in Offa Woreda, Wolaita Zone. Each farmer interpretation is translated by written rules into one testable event, fixed before any 2025 rainfall was examined, and verified with the Heidke skill score and an exact Poisson-binomial test over 30 reference years. SNS-Score communicates each result on a 0–10 scale; a sign with no skill would earn 3.63 for drought and up to 7.5 for rain in the rainy season. Preliminary field scores (mean 7.41, range 6–9) exceed these benchmarks but lack a data trail and are treated as indicative.",
+      "abstract": "Smallholder farmers in Ethiopia anticipate rainfall from ants, birds, winds, clouds and stars, yet these indigenous indicators are rarely tested and results seldom return to farmers. Sign & Sky is an AI-enabled framework in which researchers collect only the primary data and an AI system does the rest: it understands a farmer's spoken or written sign in Amharic or English, matches it to recorded indigenous knowledge, retrieves satellite and reanalysis rainfall, tests and validates the prediction against climatology, and replies by voice or text. Seventeen indicators were documented in 2025 in Offa Woreda, Wolaita, through a survey of 283 households supported by key informant interviews, focus group discussions and field observation. Translation rules were fixed before any rainfall was examined, and 15 predictions from 14 indicators were verified against satellite–gauge rainfall for 1981–2026 with the Heidke skill score and an exact Poisson-binomial test. Seven predictions came true, against 7.3 expected by chance (Heidke skill score −0.04; p = 0.67), a result that held across three datasets, four spatial scales and two reference periods. Earlier field scores without a data trail were unrelated to the reproducible scores (r = 0.08). In a field test with 63 farmers, the system identified the intended sign for 52 (83%), and 90% understood its spoken answer. One season provides no evidence of skill beyond climatology; about six seasons are needed to detect moderate skill, and the platform collects these records as farmers use it.",
       "keywordsLabel": "Keywords",
-      "keywords": "Indigenous knowledge; artificial intelligence; forecast verification; CHIRPS; climate services; Ethiopia",
+      "keywords": "Indigenous knowledge; Artificial intelligence; Forecast verification; Satellite rainfall; Climate services; Ethiopia",
       "doi": "Will be added when the paper is published",
       "pdf": "Will be shared after peer review",
       "note": "No publication has been issued yet. This page will list the journal, DOI and PDF only once they exist."
@@ -1226,21 +1262,21 @@
         {
           "name": "CHIRPS v3.0",
           "role": "Research · sensitivity",
-          "what": "The newer CHIRPS version, used to check that results do not depend on one product.",
+          "what": "The newer CHIRPS version (from 1998), used to check that results do not depend on one product.",
           "link": "https://www.chc.ucsb.edu/data/chirps3",
           "linkText": "Climate Hazards Center"
         },
         {
           "name": "ERA5",
-          "role": "Live platform · research",
-          "what": "ECMWF reanalysis, 0.25°, hourly. Read on the platform through the Open-Meteo archive API.",
+          "role": "Live platform",
+          "what": "ECMWF reanalysis, 0.25°, read by the live platform through the Open-Meteo archive API when a researcher runs a test.",
           "link": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
           "linkText": "Copernicus Climate Data Store"
         },
         {
           "name": "ERA5-Land",
-          "role": "Research · sensitivity",
-          "what": "Land reanalysis, 0.1°, daily totals.",
+          "role": "Research · check",
+          "what": "Land reanalysis, 0.1°, daily totals; the second product for every pre-registered test.",
           "link": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land",
           "linkText": "Copernicus Climate Data Store"
         }
@@ -1281,14 +1317,14 @@
         "About 600 texts prepared for translation so farmers can ask and hear answers in Wolaytta."
       ],
       [
-        "Offline Android app",
-        "In development",
-        "The same library and advice on a phone, without a connection."
+        "Offline mobile app",
+        "Android test build · store release pending",
+        "The same library, matching and scoring on a phone without a connection, with bundled Amharic voice and a private notebook of sightings."
       ],
       [
         "Multi-season validation",
-        "Planned",
-        "Repeated observations each season so every sign builds its own track record."
+        "Collecting records",
+        "About six seasons of dated, pre-registered records are needed to detect moderate skill; every sign farmers report adds to the record."
       ],
       [
         "GI-AI4AFS data integration",
@@ -1312,6 +1348,172 @@
         ]
       ],
       "note": "Formal research partnerships will be listed here once they are agreed in writing."
+    },
+    "s2": {
+      "nav": {
+        "background": "Background",
+        "area": "Study area",
+        "methodology": "Methodology",
+        "documentation": "Knowledge documentation",
+        "datasets": "Climate datasets",
+        "validation": "Validation framework",
+        "results": "Results",
+        "limitations": "Limitations",
+        "publications": "Publications",
+        "team": "Research team"
+      },
+      "background": {
+        "p1": "Smallholder farmers in Ethiopia read the coming rains from ants, birds, winds, clouds and stars. Across East Africa such indigenous indicators are widely used and increasingly recognised as climate information, yet their accuracy is rarely tested and results seldom return to the farmers who hold the knowledge.",
+        "gapsTitle": "Three weaknesses in earlier tests",
+        "gaps": [
+          "Short baselines: many tests rest on one season or on farmer-kept records, so one wet or dry year decides the verdict.",
+          "No account of chance: in the main rains \"rain within a week\" comes true almost every year, so a sign can look accurate without carrying information.",
+          "Flexible translation: the rule that turns a farmer's statement into a testable prediction is usually chosen by the analyst, sometimes after the outcome is known."
+        ],
+        "p2": "Sign & Sky addresses all three, and a fourth, practical gap: results are returned to farmers in their own language, by voice or text, weak results included."
+      },
+      "area": {
+        "facts": [
+          [
+            "Wolaita Zone",
+            "South Ethiopia Regional State, about 6.1–7.0° N and 37.1–38.0° E; altitude about 700–2,900 m; mean annual rainfall about 970–1,650 mm."
+          ],
+          [
+            "Offa Woreda",
+            "South-west of the zone, centred near 6.75° N, 37.50° E; 38,537 ha. Fieldwork took place here."
+          ],
+          [
+            "Seasons used",
+            "Belg 1 March–31 May (short rains, land preparation and early planting); Kiremt 1 June–30 September (main rains); Bega 1 October–end of February (dry season)."
+          ],
+          [
+            "Farming",
+            "Rain-fed smallholder farming built around enset homegardens with cereals, pulses and root crops. Rainfall timing drives two recurring decisions: when to plant after Belg onset, and how to protect harvested crops from unexpected rain."
+          ]
+        ],
+        "rain": "Mean annual rainfall at the study point, 1991–2020: {c} mm (CHIRPS) and {e} mm (ERA5-Land).",
+        "link": "Rainfall trends and study locations on the dashboard →"
+      },
+      "doc": {
+        "intro": "A descriptive, mixed-methods design. Three kebeles were selected by simple random sampling from the list of kebeles in Offa Woreda, and household heads were selected from each kebele's list by systematic random sampling.",
+        "colKebele": "Kebele",
+        "colHeads": "Household heads",
+        "colMale": "Male-headed",
+        "colFemale": "Female-headed",
+        "colSample": "Sample",
+        "total": "Total",
+        "formula": "Sample size, Yamane (1967), 5% margin of error: n = 971 / (1 + 971 × 0.05²) ≈ 283",
+        "methodsTitle": "Supporting methods",
+        "methods": [
+          "18 key informant interviews (six per kebele) with farmers selected for their experience and traditional ecological knowledge.",
+          "3 focus group discussions (one per kebele, six to eight participants of different ages, both sexes and different community roles).",
+          "Field observation of indicators as they appeared, and thematic coding of the qualitative data."
+        ],
+        "respTitle": "Respondents",
+        "resp": [
+          [
+            "62.6%",
+            "aged 31–50"
+          ],
+          [
+            "70.6%",
+            "farming for more than 10 years"
+          ],
+          [
+            "87.3%",
+            "men"
+          ],
+          [
+            "80.6%",
+            "no formal education"
+          ]
+        ],
+        "respNote": "The high share without schooling supports a voice-first service; the small share of women means women's knowledge is probably under-represented.",
+        "signsTitle": "17 distinct indicators",
+        "signs": "Seven animal behaviours, four celestial, four wind and cloud, one atmospheric and one plant indicator, observed on 19 dates in 2025. Each distinct indicator was recorded once, because many farmers named the same ones.",
+        "care": "Indigenous knowledge is handled under the CARE principles for Indigenous data governance (collective benefit, authority to control, responsibility, ethics): results return to the community in its own language, farmers decide what to share and can contest any result, and recordings are stored only with consent and never published."
+      },
+      "results": {
+        "verdict": "Seven of 15 predictions came true, against 7.3 expected by chance. One season provides no evidence of skill beyond climatology.",
+        "findings": [
+          "The 11 confirmed tests gave 4 hits against 4.92 expected (HSS −0.15, p = 0.82); all 15 tests gave 7 against 7.27 (HSS −0.04, p = 0.67).",
+          "The result held across 3 datasets, 4 spatial scales and 2 reference periods: no configuration reached p < 0.24.",
+          "Belg rainfall was well above normal in both 2025 and 2026, which explains five of the eight misses.",
+          "CHIRPS and ERA5-Land agreed on 12 of 15 outcomes (window totals r = 0.96); the disagreements involve short windows after dark clouds.",
+          "The preliminary 2025 field scores were unrelated to the reproducible scores (r = 0.08): ants carrying eggs uphill scored 9 in the field record but 1.3 when tested.",
+          "Power was low: 80% power to detect moderate skill would need about six to seven seasons of the same predictions."
+        ],
+        "fieldTitle": "Field test with 63 farmers",
+        "field": "In November 2026, 63 farmers in Offa Woreda described signs in Amharic on the live platform. The system identified the intended sign for 52 (83%) and answered in about 6 seconds; 90% understood and trusted the answer, and 79% said it matched what they meant and that they would use it in a farming decision.",
+        "link": "See every test and chart on the dashboard →",
+        "signsLink": "Results sign by sign →"
+      },
+      "limits": [
+        "Each indicator was observed once or twice, in two years with an unusually wet Belg; the test could detect only strong skill.",
+        "Three indicators could not enter the primary analysis because the reading farmers gave on the day was not recorded; four tests have provisional timing.",
+        "All indicators come from one woreda, and a 0.05° rainfall cell (about 5.5 km) represents a farm only approximately.",
+        "The field test used Amharic only, recorded results by groups of farmers rather than by session, and measured stated rather than observed decisions.",
+        "Speech-recognition error rates and the offline application have not yet been evaluated with farmers."
+      ],
+      "pubs": {
+        "status": "Manuscript prepared for journal submission · not yet peer reviewed",
+        "software": "Software and data release",
+        "softwareText": "Sign & Sky v1.0.0 (released 19 November 2026): web platform, offline app and the pre-registered analysis code, archived results and extracted rainfall series with checksums. MIT licence. Archive DOI: will be added when issued.",
+        "cite": "How to cite the software",
+        "refsTitle": "Selected references",
+        "refs": [
+          [
+            "Funk C et al. (2015) The climate hazards infrared precipitation with stations – a new environmental record for monitoring extremes. Sci Data 2:150066",
+            "https://doi.org/10.1038/sdata.2015.66"
+          ],
+          [
+            "Dinku T et al. (2018) Validation of the CHIRPS satellite rainfall estimates over eastern Africa. Q J R Meteorol Soc 144:292–312",
+            "https://doi.org/10.1002/qj.3244"
+          ],
+          [
+            "Muñoz-Sabater J et al. (2021) ERA5-Land: a state-of-the-art global reanalysis dataset for land applications. Earth Syst Sci Data 13:4349–4383",
+            "https://doi.org/10.5194/essd-13-4349-2021"
+          ],
+          [
+            "Radeny M et al. (2019) Indigenous knowledge for seasonal weather and climate forecasting across East Africa. Clim Change 156:509–526",
+            "https://doi.org/10.1007/s10584-019-02476-9"
+          ],
+          [
+            "Nyadzi E et al. (2022) Towards weather and climate services that integrate indigenous and scientific forecasts to improve forecast reliability and acceptability in Ghana. Environ Dev 42:100698",
+            "https://doi.org/10.1016/j.envdev.2021.100698"
+          ],
+          [
+            "Carroll SR et al. (2020) The CARE principles for Indigenous data governance. Data Sci J 19:43",
+            "https://doi.org/10.5334/dsj-2020-043"
+          ],
+          [
+            "Nosek BA et al. (2018) The preregistration revolution. Proc Natl Acad Sci USA 115:2600–2606",
+            "https://doi.org/10.1073/pnas.1708274114"
+          ],
+          [
+            "Zippenfenig P (2023) Open-Meteo.com Weather API. Zenodo",
+            "https://doi.org/10.5281/zenodo.7970649"
+          ]
+        ]
+      },
+      "team": {
+        "intro": "Author contributions as stated in the manuscript (to be confirmed by the team before submission).",
+        "people": [
+          [
+            "Tewodros Birhanu Lera",
+            "Conceptualisation, methodology, software, project administration, writing (original draft)."
+          ],
+          [
+            "Tesfaye Latebo",
+            "Field investigation, data curation, validation, writing (review and editing)."
+          ],
+          [
+            "Ermias Gosaye",
+            "Software (user interface), visualisation, writing (review and editing)."
+          ]
+        ],
+        "link": "Meet the team →"
+      }
     }
   },
   "pwa": {
@@ -1355,5 +1557,334 @@
         "Sat"
       ]
     }
+  },
+  "rdash": {
+    "eyebrow": "Research dashboard",
+    "title": "What the evidence shows",
+    "lead": "Every figure on this page comes from the field record of 283 households and from the archived, pre-registered verification run. Nothing is estimated.",
+    "stamp": "Verification run archived",
+    "prereg": "predictions fixed",
+    "kpiTitle": "Key figures",
+    "kpi": {
+      "signs": "indigenous signs documented",
+      "signsNote": "Offa Woreda, Wolaita, 2025",
+      "households": "households surveyed",
+      "householdsNote": "3 kebeles · 18 key informants · 3 focus groups",
+      "obs": "dated observations",
+      "coverage": "daily rainfall record",
+      "coverageNote": "{n} series, {m} missing days",
+      "tests": "pre-registered tests",
+      "testsNote": "from 14 signs; 3 await the farmers' reading",
+      "farmers": "farmers in the field test",
+      "farmersNote": "November 2026, in Amharic"
+    },
+    "verTitle": "Verification of the 2025–2026 predictions",
+    "verdict": "7 of 15 predictions came true, against 7.3 expected by chance. One season gives no evidence of skill beyond climatology, and no evidence against it.",
+    "col": {
+      "set": "Set of tests",
+      "n": "Tests",
+      "hits": "Came true",
+      "chance": "Expected by chance",
+      "p": "Exact p",
+      "series": "Series (Offa point)",
+      "period": "Period",
+      "days": "Days",
+      "missing": "Missing"
+    },
+    "setConfirmed": "Confirmed tests",
+    "setAll": "Confirmed + timing provisional",
+    "verNote": "Heidke skill score (HSS): 0 means no better than climatology, 1 is perfect. The result held across 3 datasets, 4 spatial scales and 2 reference periods (24 configurations). About six seasons of records are needed to detect moderate skill.",
+    "verLink": "Every test, sign by sign →",
+    "levelsTitle": "Levels of evidence",
+    "levels": [
+      [
+        "Documented",
+        "Reached",
+        "17 signs, 283 households, 19 dated observations."
+      ],
+      [
+        "Demonstrated",
+        "Reached",
+        "The platform works with farmers: open API, voice in Amharic and English, tested code."
+      ],
+      [
+        "Indicative",
+        "Superseded",
+        "The 2025 preliminary field scores had no data trail and were unrelated to the reproducible scores (r = 0.08). They are no longer used as evidence."
+      ],
+      [
+        "Verified for a season",
+        "Reached",
+        "Pre-registered tests against CHIRPS and ERA5-Land, 1981–2026: no skill beyond climatology in one season."
+      ],
+      [
+        "Validated skill",
+        "Not yet reached",
+        "Needs repeated, dated observations over several seasons and places. The platform collects them as farmers use it."
+      ]
+    ],
+    "trendTitle": "Annual rainfall at the Offa study point, 1981–2025",
+    "trendHelp": "Hover or use the arrow keys to read each year. Complete years only.",
+    "normal": "1991–2020 normal",
+    "normalChirps": "1991–2020 normal, CHIRPS ({mm} mm)",
+    "trendSource": "CHIRPS v2.0 (Climate Hazards Center) and ERA5-Land (Copernicus/ECMWF), extracted through the Google Earth Engine API on 13 Nov 2026 for 6.75° N, 37.50° E.",
+    "seasonTitle": "{s} rainfall by year",
+    "seasonHelp": {
+      "belg": "1 March – 31 May. Highlighted: 2025 and 2026, both well above normal, which explains five of the eight missed predictions.",
+      "kiremt": "1 June – 30 September, the main rains. Highlighted: 2025."
+    },
+    "showTable": "Show the numbers as a table",
+    "year": "Year",
+    "locTitle": "Study locations",
+    "mapCredit": "Background: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0). Boxes: Wolaita Zone and Offa Woreda.",
+    "locs": [
+      [
+        "Offa point · 6.75° N, 37.50° E",
+        "Primary analysis location: the rainfall cell at the centre of Offa Woreda."
+      ],
+      [
+        "Offa Woreda",
+        "Area mean used as a sensitivity check (6.61–6.83° N, 37.40–37.68° E)."
+      ],
+      [
+        "Wolaita Sodo · 6.855° N, 37.761° E",
+        "The cell the public platform used before November 2026; sensitivity check."
+      ],
+      [
+        "Wolaita Zone",
+        "Zone-wide box (6.50–7.20° N, 37.40–38.20° E); sensitivity check."
+      ],
+      [
+        "W/Dekeya, Wareza, Yakima",
+        "The three randomly selected kebeles where the survey took place. Farms and villages are not mapped."
+      ]
+    ],
+    "fieldTitle": "Field test with farmers",
+    "fieldHelp": "63 farmers in Offa Woreda described signs in their own words in Amharic on the live platform.",
+    "field": {
+      "identified": "System identified the intended sign",
+      "understood": "Understood the spoken answer",
+      "matched": "Said it matched what they meant and would use it"
+    },
+    "fieldNote": "Reported in the manuscript (November 2026). Most failures came from two star signs described with long explanations; new keywords and a confirmation step were recommended.",
+    "dataTitle": "Data coverage",
+    "dataNote": "12 series were extracted in total (3 products × 4 locations); each is stored with a checksum and can be downloaded from the GitHub repository."
+  },
+  "verify": {
+    "ringCaption": "Verified score, 2025–26 season",
+    "awaitShort": "Not scored yet: the farmers' reading on the day is needed",
+    "preliminary": "Preliminary field score",
+    "superseded": "superseded",
+    "testedWindow": "Tested window",
+    "steps": [
+      "Documented with farmers",
+      "Verified for one season",
+      "Validated over several seasons"
+    ],
+    "stateVerified": "This sign's prediction was fixed before any rainfall was examined and tested against 30 earlier years of CHIRPS rainfall. One season is evidence about one event, not about the sign's long-run reliability.",
+    "stateDirection": "Farmers read this sign two ways (for example good rains or drought). Every reading was written down in advance and is shown below, but the sign is scored only once the reading given on the day is recorded.",
+    "validatedNote": "Validated skill needs repeated, dated observations over several seasons; about six seasons are needed to detect moderate skill.",
+    "limitsTitle": "Limitations",
+    "limits": {
+      "single": "Tested on one or two observations from one season (2025–2026); a single result cannot show long-run reliability.",
+      "place": "Tested at one rainfall cell (about 5.5 km) at the centre of Offa Woreda; conditions on a given farm can differ.",
+      "timing": "The exact timing of this prediction is provisional and waits for confirmation from the field notes.",
+      "direction": "The direction farmers read on the day was not recorded, so no single score applies yet.",
+      "short": "The test window is shorter than 7 days; daily satellite rainfall is less reliable than longer totals in hilly terrain.",
+      "products": "CHIRPS and ERA5-Land disagree on whether the predicted event happened; a farm rain gauge would settle it.",
+      "preliminary": "The 2025 preliminary field score had no data trail and is no longer used as evidence."
+    },
+    "panel": {
+      "title": "Pre-registered test against rainfall",
+      "intro": "The prediction below was fixed on 6 November 2026 before any 2025 rainfall was examined, then tested automatically against CHIRPS v2.0 at the Offa point.",
+      "rule": "Translation rule",
+      "outcome": "Predicted outcome",
+      "window": "Window",
+      "observed": "Sign seen",
+      "total": "Rain in window (mm)",
+      "percentile": "Rank among 30 earlier years (0–1)",
+      "happened": "Came true",
+      "yes": "Yes",
+      "no": "No",
+      "score": "SNS-Score",
+      "zeroSkill": "Score a sign with no skill would get",
+      "p": "p-value",
+      "era5": "ERA5-Land check",
+      "agree": "same outcome",
+      "disagree": "different outcome",
+      "range": "Score range across 24 data configurations",
+      "histTitle": "The same prediction in every earlier year",
+      "histHelp": "Each bar is the score this prediction would have earned if issued on the same date in an earlier year. The gold bar is the tested season. Hover a bar for its value.",
+      "histTarget": "tested season",
+      "histMean": "zero-skill average",
+      "branchesTitle": "Every pre-registered reading",
+      "branchesIntro": "Scores under each reading farmers might have given. Which one applies depends on the reading given on the day.",
+      "branch": "Reading",
+      "statusConfirmed": "confirmed",
+      "statusTiming": "timing provisional",
+      "source": "Source: archived verification run of 13 November 2026 (research/results-2026-11-13), CHIRPS v2.0 and ERA5-Land through the Google Earth Engine API."
+    }
+  },
+  "vresults": {
+    "intro": "17 signs recorded with farmers in Offa Woreda, Wolaita. Each testable prediction was fixed in advance and scored against 30 earlier years of CHIRPS rainfall. The 2025 preliminary field scores are shown only for comparison: they had no data trail and are superseded.",
+    "cards": {
+      "verified": [
+        "Signs verified for one season",
+        "{n} pre-registered tests against CHIRPS and ERA5-Land, 1981–2026."
+      ],
+      "waiting": [
+        "Awaiting the farmers' reading",
+        "Two-way signs: every reading was written down in advance; scored once the reading given on the day is recorded."
+      ]
+    },
+    "average": "Average verified score",
+    "averageNote": "A sign with no skill would average {z}. {b} of {n} signs scored above their own zero-skill benchmark.",
+    "bandNote": "One season per sign: trust bands describe one event, not long-run reliability.",
+    "perSign": "Verified score of each sign",
+    "perSignHelp": "The dot is the verified score; the black tick is what a sign with no skill would score for the same prediction; the hollow circle is the superseded 2025 field score.",
+    "verified": "Verified score",
+    "zero": "Zero-skill score",
+    "prelim": "Preliminary 2025 (superseded)",
+    "awaiting": "Awaiting reading",
+    "yes": "Yes",
+    "no": "No",
+    "cols": {
+      "outcome": "Tested outcome",
+      "happened": "Came true"
+    },
+    "source": "Archived verification run of 13 November 2026: CHIRPS v2.0 at the Offa point (6.75° N, 37.50° E), 30 reference years, SNS-Score v1.1 (formula unchanged)."
+  },
+  "story": {
+    "title": "Our story",
+    "blocks": [
+      [
+        "origins",
+        "Where it began",
+        "Sign & Sky began with a simple question from farming communities in Wolaita: how reliable are the signs our parents taught us? The team set out to bring that knowledge together with four decades of satellite rainfall records, and to give the answer back to farmers in their own language."
+      ],
+      [
+        "problem",
+        "The problem",
+        "Farmers decide when to prepare land, plant and protect their harvest partly from signs in nature. National forecasts are coarse and often arrive late, while indigenous knowledge is rarely tested and results seldom return to the people who hold it."
+      ],
+      [
+        "community",
+        "Community knowledge",
+        "Seventeen signs were shared by farmers in W/Dekeya, Wareza and Yakima kebeles of Offa Woreda. Many farmers named the same signs, so each is recorded once and credited to the community, not to individuals."
+      ],
+      [
+        "fieldwork",
+        "Fieldwork and research",
+        "A survey of 283 household heads, 18 key informant interviews and three focus group discussions in 2025, followed by a pre-registered test of every prediction against CHIRPS and ERA5-Land rainfall, and a field test with 63 farmers in November 2026."
+      ]
+    ],
+    "milestonesTitle": "Milestones",
+    "milestones": [
+      [
+        "2025",
+        "Fieldwork in Offa Woreda",
+        "283 households surveyed; 17 signs documented with the dates they were seen."
+      ],
+      [
+        "Oct 2026",
+        "Hackathon on AI for Agri-Food Systems",
+        "Sign & Sky presented by Team Two Skies in Challenge 05, Farmer-Centric Digital Services, under the Global Initiative on AI for Agri-Food Systems."
+      ],
+      [
+        "4 Nov 2026",
+        "Public platform online",
+        "Bilingual web platform with voice answers and an open API."
+      ],
+      [
+        "6 Nov 2026",
+        "Predictions pre-registered",
+        "Rules and every test fixed before any 2025 rainfall was examined."
+      ],
+      [
+        "13 Nov 2026",
+        "Verification run archived",
+        "12 daily rainfall series extracted for 1981–2026 with no missing days; every number reproduced."
+      ],
+      [
+        "Nov 2026",
+        "Field test with 63 farmers",
+        "The system identified the intended sign for 83% of farmers; 90% understood the spoken answer."
+      ],
+      [
+        "15 Nov 2026",
+        "Installable, offline-ready web app",
+        "Works without a connection after the first visit."
+      ],
+      [
+        "19 Nov 2026",
+        "Open-source release v1.0.0",
+        "Platform, mobile app and analysis code published under the MIT licence."
+      ],
+      [
+        "Next",
+        "Wolaytta, app stores, more seasons",
+        "Wolaytta language, store release of the mobile app, and dated records over several seasons."
+      ]
+    ],
+    "teamTitle": "Who did what",
+    "teamNote": "Contributions as stated in the research manuscript.",
+    "photoNote": "Photographs on this site were supplied by the team. Photos marked “Illustrative” show the kind of landscape and community the project works with, not the study participants."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "lead": "For research collaboration, partnerships, media or feedback, message the Sign & Sky team on any of these channels.",
+    "channels": {
+      "facebook": "News and updates from the project",
+      "linkedin": "Research collaboration and partnerships (Tewodros Birhanu Lera)",
+      "instagram": "Photos and stories from the project",
+      "github": "Technical questions, bug reports and code (opens an issue)"
+    },
+    "farmersTitle": "Farmers and extension workers",
+    "farmers": "To report a sign you have seen, use the form on the site. Your name and village stay private.",
+    "note": "We do not ask for passwords or payments through any channel."
+  },
+  "privacy": {
+    "updated": "Last updated 28 November 2026",
+    "title": "Privacy Policy",
+    "lead": "Sign & Sky is a research platform. This page explains, in plain words, what information the website and app handle and why.",
+    "sections": [
+      [
+        "Using the site without an account",
+        "You can ask about signs, read results and use the dashboard without creating an account. We do not use advertising or analytics trackers."
+      ],
+      [
+        "Asking about a sign",
+        "When you type or speak a sign, the text is sent to our server to find the matching sign and is not stored. Voice input uses your browser's own speech recognition, which may send the audio to the browser maker (for example Google in Chrome) under their privacy terms. If the assistant does not recognise a sign, it saves your description only if you agree, so researchers can review it."
+      ],
+      [
+        "Sharing a sign",
+        "The share form asks for what you saw, when and roughly where, and optionally your name, village, a photo or a short voice note. These are stored in our database and are visible only to signed-in researchers. Names, villages, photos and voice notes are never published. A sign is published only after researchers review it, and the knowledge is credited to the community, not to individuals."
+      ],
+      [
+        "Spoken answers",
+        "To speak answers in Amharic, the answer text (never your name or location) is sent to Addis AI to create the audio, which is then saved and reused."
+      ],
+      [
+        "On your device",
+        "The site remembers your light or dark theme choice and keeps unsent drafts and offline copies of pages on your device so it works without a connection. You can clear them at any time in your browser settings."
+      ],
+      [
+        "Researcher accounts",
+        "Researchers sign in with an email address and password. Passwords are stored only as secure hashes. A session cookie keeps them signed in for up to 12 hours, and sign-in attempts are logged to protect against misuse."
+      ],
+      [
+        "Services we rely on",
+        "The site is hosted by Vercel and the database by Supabase. Rainfall data come from Open-Meteo, CHIRPS and Copernicus, and the map background from EOX; your browser contacts EOX to load map images."
+      ],
+      [
+        "Indigenous knowledge",
+        "We follow the CARE principles for Indigenous data governance: results return to the community in its own language, farmers decide what to share and can contest any result, and recordings are kept only with consent."
+      ],
+      [
+        "Your choices",
+        "You can ask us to remove something you shared by contacting the team through the channels on the Contact page and giving the reference code you received. We will remove it from the database."
+      ]
+    ]
   }
 }

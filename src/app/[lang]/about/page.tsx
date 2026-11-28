@@ -33,6 +33,42 @@ export default async function About({ params }: { params: Promise<{ lang: string
       </header>
     </div>
 
+      <section className="wrap story" aria-labelledby="story-title">
+        <h2 id="story-title">{d.story.title}</h2>
+        <div className="story__grid">
+          {d.story.blocks.map(([key, title, text]) => (
+            <article key={key} id={key} className="story__block">
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+        <h3 className="story__mt">{d.story.milestonesTitle}</h3>
+        <ol className="timeline">
+          {d.story.milestones.map(([when, title, text], i) => (
+            <Reveal as="li" key={title} delay={(i % 4) * 60} className={`timeline__item${i === d.story.milestones.length - 1 ? " is-next" : ""}`}>
+              <span className="timeline__when">{when}</span>
+              <div>
+                <strong>{title}</strong>
+                <p>{text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ol>
+        <h3 className="story__mt">{d.story.teamTitle}</h3>
+        <ul className="sci-collab">
+          {d.science.s2.team.people.map(([name, role]) => (
+            <li key={name}>
+              <strong>{name}</strong>
+              <span>{role}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="small muted">
+          {d.story.teamNote} {d.story.photoNote}
+        </p>
+      </section>
+
       <section className="wrap mission" aria-labelledby="mission-title">
         <h2 id="mission-title">{d.mission.title}</h2>
         <ul className="mission__grid">

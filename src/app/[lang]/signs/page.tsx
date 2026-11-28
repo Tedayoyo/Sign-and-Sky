@@ -7,6 +7,7 @@ import { trustLevel } from "@/lib/scoring";
 import { parseObservations } from "@/lib/observations";
 import { GROUPS, groupFor, type GroupKey } from "@/lib/explorer";
 import { SignsExplorer, type ExplorerItem } from "./SignsExplorer";
+import { verifiedSign, branchesFor } from "@/lib/research";
 
 // Served from cache and refreshed every 5 minutes, or at once when researchers change a record (revalidatePath).
 export const revalidate = 300;
@@ -34,9 +35,13 @@ export default async function Signs({ params }: { params: Promise<{ lang: string
       seen: seen || (s.observation_period ?? ""),
       category: s.category,
       group: groupFor(s.record_number, s.category),
-      level: ev ? trustLevel(ev.score) : "untested",
-      score: ev ? ev.score : null,
-      status: retested ? "retested" : ev ? "preliminary" : "untested",
+      // The pre-registered, reproducible score (2025–2026 season) replaces the 2025 preliminary field score where it exists.
+      ...(() => {
+        const v = verifiedSign(s.record_number);
+        if (v) return { level: trustLevel(v.rescored), score: v.rescored, status: "verified" as const };
+        if (branchesFor(s.record_number).length) return { level: "untested" as const, score: null, status: "direction" as const };
+        return { level: ev ? trustLevel(ev.score) : ("untested" as const), score: ev ? ev.score : null, status: retested ? ("retested" as const) : ev ? ("preliminary" as const) : ("untested" as const) };
+      })(),
       hay: normalize(
         Object.values(s.tr)
           .flatMap((x) => [x.name, x.description, x.observation_text, x.interpretation, x.expected_weather, ...(x.keywords || [])])

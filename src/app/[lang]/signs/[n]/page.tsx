@@ -8,6 +8,8 @@ import { isPlace } from "@/lib/places";
 import { TrustBadge } from "@/components/Gauge";
 import { ScoreRing } from "@/components/ScoreRing";
 import { TestEvidence, type TestPayload } from "@/components/TestEvidence";
+import { VerificationPanel } from "@/components/VerificationPanel";
+import { RESEARCH, testsFor, verifiedSign, branchesFor } from "@/lib/research";
 import { parseObservations } from "@/lib/observations";
 import { groupFor } from "@/lib/explorer";
 import { query } from "@/lib/db";
@@ -36,7 +38,20 @@ export default async function SignPage({ params }: { params: Promise<{ lang: str
   if (!r) notFound();
   const t = tr(r, lang);
   const main = evaluationFor(r, "wol");
-  const level = main ? trustLevel(main.score) : "untested";
+  // Pre-registered, reproducible result of the 2025–2026 season (archived run). It supersedes the 2025 preliminary field score.
+  const vs = verifiedSign(r.record_number);
+  const vtests = testsFor(r.record_number);
+  const vbranches = branchesFor(r.record_number);
+  const V = d.verify;
+  const level = vs ? trustLevel(vs.rescored) : vbranches.length ? "untested" : main ? trustLevel(main.score) : "untested";
+  const days = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 864e5 + 1;
+  const limits: string[] = [V.limits.single, V.limits.place];
+  if (vtests.some((x) => x.status === "timing_provisional")) limits.push(V.limits.timing);
+  if (vbranches.length) limits.push(V.limits.direction);
+  if (vtests.some((x) => days(x.start, x.end) < 7)) limits.push(V.limits.short);
+  if (vtests.some((x) => RESEARCH.era5land[`${x.sign_id}-${x.test}`] && RESEARCH.era5land[`${x.sign_id}-${x.test}`].happened !== x.happened)) limits.push(V.limits.products);
+  if (main && !main.weather_outcome_id) limits.push(V.limits.preliminary);
+  const outcomeName = (o: string) => (d.science.outcomes as Record<string, string>)[o] ?? o;
   const placeName = (slug: string | null, name: string | null) => (slug && isPlace(slug) ? d.places[slug].name : name ?? "");
   const e = d.evidence;
   const dated = r.evaluations.filter((x) => x.weather_outcome_id);
@@ -91,14 +106,30 @@ export default async function SignPage({ params }: { params: Promise<{ lang: str
           <p>{t.description}</p>
           <p style={{ display: "flex", gap: ".6rem", flexWrap: "wrap", alignItems: "center" }}>
             <TrustBadge level={level} text={d.trust[level]} />
-            <span className={`status-pill status-pill--${status}`}>{d.explorer.status[status]}</span>
+            <span className={`status-pill status-pill--${vs ? "connected" : vbranches.length ? "pending" : status}`}>{vs ? d.explorer.status.verified : vbranches.length ? d.explorer.status.direction : d.explorer.status[status]}</span>
             <Link href={`/${lang}?q=${encodeURIComponent(t.name)}`}>{d.signs.ask}</Link>
           </p>
         </div>
-        {main && <ScoreRing score={main.score} size={150} caption="/10" label={fmt(d.ask.gaugeLabel, { score: main.score })} />}
+        <div className="sign-score">
+          {vs ? (
+            <>
+              <ScoreRing score={vs.rescored} size={150} caption="/10" label={fmt(d.ask.gaugeLabel, { score: vs.rescored })} />
+              <a href="#verification" className="small">{V.ringCaption}</a>
+            </>
+          ) : vbranches.length ? (
+            <a href="#verification" className="sign-score__await">{V.awaitShort}</a>
+          ) : (
+            main && <ScoreRing score={main.score} size={150} caption="/10" label={fmt(d.ask.gaugeLabel, { score: main.score })} />
+          )}
+          {(vs || vbranches.length > 0) && main && !main.weather_outcome_id && (
+            <span className="sign-score__old small">
+              {V.preliminary}: <s>{main.score}</s> · {V.superseded}
+            </span>
+          )}
+        </div>
       </header>
 
-      {r.cover_media_id && <img className="cover" src={`/api/media/${r.cover_media_id}`} alt={t.name} />}
+      {r.cover_media_id && <img loading="lazy" decoding="async" className="cover" src={`/api/media/${r.cover_media_id}`} alt={t.name} />}
 
       <div className="sign-facts">
         <div className="sign-fact">
@@ -115,10 +146,16 @@ export default async function SignPage({ params }: { params: Promise<{ lang: str
         <div className="sign-fact">
           <span className="sign-fact__label">{e.forecastWindow}</span>
           <strong>{t.expected_timing_text || "—"}</strong>
-          {main?.window_start && (
+          {vtests.length > 0 ? (
             <span className="muted small">
-              {main.window_start} – {main.window_end}
+              {V.testedWindow}: {vtests.map((x) => `${fmtIso(x.start)} – ${fmtIso(x.end)}`).join("; ")}
             </span>
+          ) : (
+            main?.window_start && (
+              <span className="muted small">
+                {main.window_start} – {main.window_end}
+              </span>
+            )
           )}
         </div>
         <div className="sign-fact">
@@ -127,21 +164,43 @@ export default async function SignPage({ params }: { params: Promise<{ lang: str
         </div>
       </div>
 
-      <section className={`eval-status eval-status--${status}`} aria-labelledby="eval-title">
+      <section className={`eval-status eval-status--${vs ? "retested" : "preliminary"}`} aria-labelledby="eval-title">
         <h2 id="eval-title">{e.statusTitle}</h2>
         <ol className="eval-steps">
-          {(["preliminary", "retested", "validated"] as const).map((k, i) => {
-            const reached = k === "preliminary" ? status !== "untested" : k === "retested" ? status === "retested" : false;
+          {V.steps.map((label, i) => {
+            const reached = i === 0 || (i === 1 && !!vs);
             return (
-              <li key={k} className={reached ? "is-reached" : undefined} aria-current={(k === status) || undefined}>
+              <li key={label} className={reached ? "is-reached" : undefined} aria-current={(i === (vs ? 1 : 0)) || undefined}>
                 <span className="eval-steps__dot">{i + 1}</span>
-                {e.steps[k]}
+                {label}
               </li>
             );
           })}
         </ol>
-        <p>{e.statusText[status]}</p>
-        <p className="muted small">{e.validatedNote}</p>
+        <p>{vs ? V.stateVerified : vbranches.length ? V.stateDirection : e.statusText[status]}</p>
+        <p className="muted small">{V.validatedNote}</p>
+      </section>
+
+      {(vtests.length > 0 || vbranches.length > 0) && (
+        <VerificationPanel
+          tests={vtests}
+          branches={vbranches}
+          history={RESEARCH.null}
+          era5={RESEARCH.era5land}
+          range={RESEARCH.score_range[String(r.record_number)]}
+          outcomeName={outcomeName}
+          fmtDate={(iso) => fmtIso(iso)}
+          t={V.panel}
+        />
+      )}
+
+      <section className="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">{V.limitsTitle}</h2>
+        <ul>
+          {limits.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
       </section>
 
       {dated.map((x) =>
